@@ -1,49 +1,27 @@
 import { Palette, Layout, Package, Smartphone, Video, Sparkles } from "lucide-react";
 import { motion, useInView, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 
-const services = [
-  {
-    icon: Palette,
-    title: "Brand Identity Design",
-    description: "Complete brand systems including logos, color palettes, typography, and brand guidelines that make you unforgettable",
-    benefit: "Stand out boldly"
-  },
-  {
-    icon: Layout,
-    title: "UI/UX Design",
-    description: "User-centered interfaces and experiences that are beautiful, intuitive, and conversion-focused for web and mobile",
-    benefit: "Delight users"
-  },
-  {
-    icon: Package,
-    title: "Marketing Materials",
-    description: "Eye-catching brochures, flyers, social media graphics, presentations, and print designs that drive engagement",
-    benefit: "Boost engagement"
-  },
-  {
-    icon: Smartphone,
-    title: "Digital Design",
-    description: "Website designs, landing pages, email templates, and digital ads optimized for modern devices and platforms",
-    benefit: "Convert visitors"
-  },
-  {
-    icon: Video,
-    title: "Motion Graphics",
-    description: "Animated logos, explainer videos, social media animations, and motion design that brings your brand to life",
-    benefit: "Captivate audiences"
-  },
-  {
-    icon: Sparkles,
-    title: "Creative Consulting",
-    description: "Strategic design direction, brand audits, creative workshops, and ongoing design support for your team",
-    benefit: "Expert guidance"
-  }
-];
+const itemKeys = [
+  { key: "brandIdentity", icon: Palette },
+  { key: "uiux", icon: Layout },
+  { key: "marketing", icon: Package },
+  { key: "digital", icon: Smartphone },
+  { key: "motion", icon: Video },
+  { key: "consulting", icon: Sparkles },
+] as const;
 
 export const Services = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const { t } = useTranslation();
+  const services = itemKeys.map(({ key, icon }) => ({
+    icon,
+    title: t(`services.items.${key}.title`),
+    description: t(`services.items.${key}.description`),
+    benefit: t(`services.items.${key}.benefit`),
+  }));
 
   return (
     <motion.section 
@@ -71,13 +49,13 @@ export const Services = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <span className="inline-block px-3 py-1.5 sm:px-4 sm:py-2 md:px-5 md:py-2.5 bg-gradient-to-br from-[hsl(270,80%,65%)] via-[hsl(260,85%,60%)] to-[hsl(220,90%,60%)] text-white text-xs sm:text-sm md:text-base font-semibold rounded-full mb-3 sm:mb-4">
-            Our Design Services
+            {t("services.badge")}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-3 sm:mb-4 md:mb-5 px-2 text-[hsl(250,50%,20%)] dark:text-foreground">
-            Creative Services That <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] bg-clip-text text-transparent">Elevate</span> Your Brand
+            {t("services.titlePrefix")} <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] bg-clip-text text-transparent">{t("services.titleHighlight")}</span> {t("services.titleSuffix")}
           </h2>
           <p className="text-base sm:text-lg md:text-lg lg:text-xl text-muted-foreground max-w-3xl leading-relaxed px-2">
-            From brand identity to digital experiences—comprehensive design solutions that make your brand memorable and drive real results.
+            {t("services.subtitle")}
           </p>
         </motion.div>
 

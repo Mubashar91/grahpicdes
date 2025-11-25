@@ -1,35 +1,17 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Lightbulb, Palette, Layers, Rocket } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
-const steps = [
-  {
-    icon: Lightbulb,
-    step: "Step 1",
-    title: "Discovery & Strategy",
-    description: "We dive deep into your brand, goals, and target audience. Define creative direction, style preferences, and project scope."
-  },
-  {
-    icon: Palette,
-    step: "Step 2",
-    title: "Concept & Design",
-    description: "Our designers create initial concepts and mockups. You review and provide feedback to refine the creative direction."
-  },
-  {
-    icon: Layers,
-    step: "Step 3",
-    title: "Refinement & Polish",
-    description: "We iterate based on your feedback, perfecting every detail. Multiple revision rounds ensure the design exceeds expectations."
-  },
-  {
-    icon: Rocket,
-    step: "Step 4",
-    title: "Delivery & Launch",
-    description: "Final files delivered in all required formats. Ongoing support available for updates, variations, and new projects."
-  }
-];
+const stepIcons = [Lightbulb, Palette, Layers, Rocket];
 
 export const HowItWorks = () => {
   const prefersReducedMotion = useReducedMotion();
+  const { t } = useTranslation();
+  const steps = (t("how.steps", { returnObjects: true }) as Array<{
+    step: string;
+    title: string;
+    description: string;
+  }>).map((s, idx) => ({ ...s, icon: stepIcons[idx] }));
   return (
     <motion.section 
       id="how-it-works"
@@ -48,13 +30,13 @@ export const HowItWorks = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <span className="inline-block px-4 py-2 bg-gradient-to-br from-[hsl(270,80%,65%)] via-[hsl(260,85%,60%)] to-[hsl(220,90%,60%)] text-white text-sm font-semibold rounded-full mb-4">
-            Design Process in 4 Steps
+            {t("how.badge")}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-[hsl(250,50%,20%)] dark:text-foreground">
-            How We <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] bg-clip-text text-transparent">Create</span>
+            {t("how.titlePrefix")} <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] bg-clip-text text-transparent">{t("how.titleHighlight")}</span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">
-            From concept to delivery in 3–7 days for most projects. Collaborative process, stunning results, and exceptional quality.
+            {t("how.subtitle")}
           </p>
         </motion.div>
 
@@ -130,7 +112,7 @@ export const HowItWorks = () => {
             transition={{ duration: prefersReducedMotion ? 0.3 : 0.5 }}
           >
             <a href="#contact" className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] text-white hover:from-[hsl(270,85%,70%)] hover:to-[hsl(220,95%,65%)] hover:scale-105 transition-all duration-300 font-semibold shadow-lg">
-              Get Free Mockup
+              {t("how.cta")}
             </a>
           </motion.div>
         </div>

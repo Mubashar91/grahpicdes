@@ -6,39 +6,11 @@ import {
 } from "@/components/ui/accordion";
 import { motion } from "framer-motion";
 import { HelpCircle, Shield, Zap } from "lucide-react";
-
-const faqs = [
-  {
-    question: "How long do design projects take?",
-    answer: "Most brand or website projects take 2–6 weeks depending on scope. Smaller deliverables (social kits, one‑pagers) are typically 3–7 days. We share a clear timeline after Discovery."
-  },
-  {
-    question: "How many revisions are included?",
-    answer: "Every project includes at least 2–3 revision rounds. We also offer iterative sprints for UI/UX so you can review and refine weekly. Additional rounds can be added if needed."
-  },
-  {
-    question: "What deliverables do we receive?",
-    answer: "You receive editable source files plus ready‑to‑use exports: Figma files for UI/UX, vector logos (AI/SVG/PDF), images (PNG/JPG/WebP), motion exports (MP4/WEBM), and a brand guideline if applicable."
-  },
-  {
-    question: "Do we own the final designs?",
-    answer: "Yes. Upon final payment you receive full usage rights to the approved deliverables. We can also transfer font or stock licenses to your account if required."
-  },
-  {
-    question: "Which tools do you use?",
-    answer: "We primarily design in Figma, Adobe Illustrator, Photoshop, and After Effects. For collaboration we use comments/prototypes and export handoff specs for your developers."
-  },
-  {
-    question: "Can you work with our existing brand and dev team?",
-    answer: "Absolutely. We extend in‑house teams, follow your brand guidelines, and provide component specs and assets so engineering can ship quickly and accurately."
-  },
-  {
-    question: "Do you take rush projects?",
-    answer: "Yes—subject to availability. Rush fees may apply for compressed timelines, but we’ll propose a pragmatic plan to hit critical milestones on time."
-  }
-];
-
+import { useTranslation } from "react-i18next";
+ 
 export const FAQ = () => {
+  const { t } = useTranslation();
+  const faqs = t("faq.items", { returnObjects: true }) as Array<{ question: string; answer: string }>;
   return (
     <motion.section 
       id="faq"
@@ -71,17 +43,17 @@ export const FAQ = () => {
             >
               <div className="px-4 py-2 bg-gradient-to-br from-[hsl(270,80%,65%)] via-[hsl(260,85%,60%)] to-[hsl(220,90%,60%)] backdrop-blur-sm rounded-full text-sm font-semibold text-white flex items-center gap-2 border border-[hsl(270,80%,65%)]/20">
                 <HelpCircle className="w-4 h-4" />
-                <span>Got Questions?</span>
+                <span>{t("faq.badge")}</span>
               </div>
             </motion.div>
 
             {/* Heading - Centered */}
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 text-[hsl(250,50%,20%)] dark:text-foreground px-2" style={{ textAlign: 'center' }}>
-              Frequently Asked <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] bg-clip-text text-transparent">Questions</span>
+              {t("faq.titlePrefix")} <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] bg-clip-text text-transparent">{t("faq.titleHighlight")}</span>
             </h2>
             {/* Description - Centered */}
             <p className="text-base sm:text-lg md:text-xl text-[hsl(220,60%,45%)] dark:text-[hsl(270,80%,85%)] max-w-2xl leading-relaxed px-2 text-center mx-auto">
-              Everything you need to know about our Data Entry services. Can't find what you're looking for? Chat with us.
+              {t("faq.subtitle")}
             </p>
           </motion.div>
 
@@ -136,10 +108,10 @@ export const FAQ = () => {
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-[hsl(250,50%,20%)] dark:text-white mb-1.5">
-                    Data Security & Confidentiality
+                    {t("faq.trust1Title")}
                   </h3>
                   <p className="text-sm text-[hsl(220,60%,45%)] dark:text-[hsl(270,80%,85%)] leading-relaxed">
-                    NDA on request, least‑privilege access, encrypted transfer, and audit logs available for sensitive workflows.
+                    {t("faq.trust1Desc")}
                   </p>
                 </div>
               </div>
@@ -152,10 +124,10 @@ export const FAQ = () => {
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-[hsl(250,50%,20%)] dark:text-white mb-1.5">
-                    Complete Data Ops
+                    {t("faq.trust2Title")}
                   </h3>
                   <p className="text-sm text-[hsl(220,60%,45%)] dark:text-[hsl(270,80%,85%)] leading-relaxed">
-                    Intake • Cleaning • Validation • Deduping • QA • Delivery • Maintenance
+                    {t("faq.trust2Desc")}
                   </p>
                 </div>
               </div>
@@ -171,23 +143,23 @@ export const FAQ = () => {
             transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
           >
             <p className="text-base sm:text-lg md:text-xl font-semibold text-[hsl(250,50%,20%)] dark:text-white mb-2">
-              Still have questions?
+              {t("faq.stillHaveQuestions")}
             </p>
             <p className="text-sm sm:text-base text-[hsl(220,60%,45%)] dark:text-[hsl(270,80%,85%)] mb-4 sm:mb-5">
-              Our team is here to help. Get in touch and we'll respond within 2 hours.
+              {t("faq.subtitle")}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a 
                 href="#contact" 
                 className="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] text-white font-semibold rounded-xl hover:from-[hsl(270,85%,70%)] hover:to-[hsl(220,95%,65%)] transition-all duration-300 hover:scale-105 border-0"
               >
-                Contact Support
+                {t("faq.contactSupport")}
               </a>
               <a 
                 href="#pricing" 
                 className="inline-flex items-center justify-center px-6 py-3 bg-transparent border-2 border-[hsl(270,80%,65%)] text-[hsl(270,80%,65%)] dark:text-[hsl(270,80%,75%)] font-semibold rounded-xl hover:bg-[hsl(270,80%,65%)]/10 transition-all duration-300"
               >
-                View Pricing
+                {t("faq.viewPricing")}
               </a>
             </div>
           </motion.div>

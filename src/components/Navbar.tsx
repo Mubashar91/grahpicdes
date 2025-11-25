@@ -3,11 +3,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/ThemeProvider";
 import { Menu, X, Sun, Moon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { theme, setTheme } = useTheme();
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,12 +45,17 @@ export const Navbar = () => {
   };
 
   const navItems = [
-    { name: "Services", href: "#services" },
-    { name: "How It Works", href: "#how-it-works" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Testimonials", href: "#testimonials" },
-    { name: "FAQ", href: "#faq" },
-  ];
+    { key: "services", href: "#services" },
+    { key: "howItWorks", href: "#how-it-works" },
+    { key: "pricing", href: "#pricing" },
+    { key: "testimonials", href: "#testimonials" },
+    { key: "faq", href: "#faq" },
+  ] as const;
+
+  const toggleLang = () => {
+    const next = i18n.language === "de" ? "en" : "de";
+    i18n.changeLanguage(next);
+  };
 
   return (
     <motion.nav
@@ -93,14 +100,14 @@ export const Navbar = () => {
           <div className="hidden md:flex items-center space-x-2 md:space-x-3 lg:space-x-6 xl:space-x-8">
             {navItems.map((item, index) => (
               <motion.a
-                key={item.name}
+                key={item.key}
                 href={item.href}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
                 className="relative text-[hsl(250,50%,20%)] dark:text-foreground hover:text-[hsl(270,80%,65%)] dark:hover:text-gold transition-all duration-300 font-medium text-sm md:text-sm lg:text-base px-2 md:px-2.5 lg:px-3 py-2 rounded-lg hover:bg-[hsl(250,100%,98%)] dark:hover:bg-gold/10 group whitespace-nowrap"
               >
-                {item.name}
+                {t(`nav.${item.key}`)}
                 <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] group-hover:w-3/4 transition-all duration-300" />
               </motion.a>
             ))}
@@ -108,6 +115,21 @@ export const Navbar = () => {
 
           {/* Desktop Actions - Show on medium screens and up */}
           <div className="hidden md:flex items-center space-x-2 md:space-x-2.5 lg:space-x-3 xl:space-x-4">
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.35 }}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={toggleLang}
+                className="px-3 h-9 md:h-9 lg:h-10 font-semibold hover:bg-[hsl(250,100%,98%)] dark:hover:bg-gold/10"
+                aria-label="Toggle language"
+              >
+                {i18n.language === "de" ? "EN" : "DE"}
+              </Button>
+            </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -136,7 +158,7 @@ export const Navbar = () => {
                 onClick={() => window.location.href = '/book-meeting'}
                 className="text-sm md:text-sm lg:text-base px-4 md:px-4 lg:px-7 py-2 md:py-2 lg:py-2.5 cursor-pointer bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] hover:from-[hsl(270,85%,70%)] hover:to-[hsl(220,95%,65%)] text-white border-0 hover:shadow-lg hover:shadow-[hsl(270,80%,65%)]/30 transition-all duration-300 hover:scale-105 font-semibold whitespace-nowrap"
               >
-                Start Project
+                {t('actions.startProject')}
               </Button>
             </motion.div>
           </div>
@@ -148,6 +170,15 @@ export const Navbar = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="md:hidden flex items-center space-x-2"
           >
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleLang}
+              className="hover:bg-gold/10 hover:text-gold w-9 h-9 transition-all duration-300"
+              aria-label="Toggle language"
+            >
+              {i18n.language === "de" ? "EN" : "DE"}
+            </Button>
             <Button
               variant="ghost"
               size="icon"
@@ -194,7 +225,7 @@ export const Navbar = () => {
               <div className="py-3 space-y-1">
                 {navItems.map((item, index) => (
                   <motion.a
-                    key={item.name}
+                    key={item.key}
                     href={item.href}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -202,7 +233,7 @@ export const Navbar = () => {
                     className="block text-foreground hover:text-[hsl(270,80%,65%)] hover:bg-[hsl(270,80%,65%)]/10 active:bg-[hsl(270,80%,65%)]/20 transition-all duration-200 font-medium py-3 px-4 rounded-lg mx-2"
                     onClick={() => setIsOpen(false)}
                   >
-                    {item.name}
+                    {t(`nav.${item.key}`)}
                   </motion.a>
                 ))}
                 <motion.div
@@ -211,12 +242,21 @@ export const Navbar = () => {
                   transition={{ duration: 0.2, delay: navItems.length * 0.05 }}
                   className="pt-3 px-3 border-t border-border/50"
                 >
+                  <div className="flex gap-2 mb-3">
+                    <Button
+                      variant="outline"
+                      onClick={toggleLang}
+                      className="w-24 font-semibold"
+                    >
+                      {i18n.language === "de" ? "EN" : "DE"}
+                    </Button>
+                  </div>
                   <Button
                     variant="gold"
                     onClick={() => window.location.href = '/book-meeting'}
                     className="w-full text-base py-3 cursor-pointer font-semibold bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] hover:from-[hsl(270,85%,70%)] hover:to-[hsl(220,95%,65%)] text-white border-0 hover:shadow-lg transition-all duration-300"
                   >
-                    Start Project
+                    {t('actions.startProject')}
                   </Button>
                 </motion.div>
               </div>

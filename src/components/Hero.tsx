@@ -2,10 +2,12 @@ import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, Calendar, Sparkles, Palette, Layers, Award } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export const Hero = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const { t } = useTranslation();
   
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -64,16 +66,16 @@ export const Hero = () => {
                 }}
                 className="text-white"
               >
-                Trusted by 300+ Creative Brands Worldwide
+                {t("hero.badge")}
               </motion.span>
             </motion.div>
             
             <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] sm:leading-[1.12] md:leading-[1.1] text-[hsl(250,50%,20%)] dark:text-foreground">
-              Stunning Visual <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] dark:from-[hsl(var(--gold))] dark:to-[hsl(var(--brand-blue))] bg-clip-text text-transparent">Design Solutions</span>
+              {t("hero.titlePrefix")} <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] dark:from-[hsl(var(--gold))] dark:to-[hsl(var(--brand-blue))] bg-clip-text text-transparent">{t("hero.titleHighlight")}</span>
             </h1>
             
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground mb-3 sm:mb-4 md:mb-5 leading-relaxed max-w-xl">
-              Brand identity, UI/UX design, marketing materials, and digital experiences that captivate audiences and drive results. Creative excellence delivered on time.
+              {t("hero.subtitle")}
             </p>
             
             <motion.div
@@ -86,7 +88,7 @@ export const Hero = () => {
                 size="lg"
                 onClick={() => window.location.href = '/book-meeting'}
                 className="group relative w-full sm:w-auto text-sm sm:text-base md:text-lg px-8 sm:px-10 md:px-12 py-5 sm:py-6 md:py-7 h-auto font-bold bg-gradient-to-br from-[hsl(270,80%,65%)] via-[hsl(260,85%,60%)] to-[hsl(220,90%,60%)] text-white hover:from-[hsl(270,85%,70%)] hover:via-[hsl(260,90%,65%)] hover:to-[hsl(220,95%,65%)] transform hover:scale-[1.06] hover:-translate-y-2 transition-all duration-400 cursor-pointer overflow-hidden rounded-xl border-2 border-transparent hover:border-[hsl(270,80%,75%)]/30 shadow-[0_20px_60px_-15px_rgba(167,139,250,0.6)]"
-                aria-label="Book a free 30-minute design consultation"
+                aria-label={t("hero.btnPrimaryAria")}
               >
                 {/* Subtle shimmer effect */}
                 <motion.div
@@ -109,8 +111,8 @@ export const Hero = () => {
                 
                 <span className="relative z-10 flex items-center justify-center gap-2.5">
                   <Calendar className="w-5 h-5 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300" aria-hidden="true" />
-                  <span className="hidden sm:inline font-semibold group-hover:tracking-wide transition-all duration-300">Book Design Consultation (30 min)</span>
-                  <span className="sm:hidden font-semibold group-hover:tracking-wide transition-all duration-300">Book Consult</span>
+                  <span className="hidden sm:inline font-semibold group-hover:tracking-wide transition-all duration-300">{t("hero.btnPrimaryFull")}</span>
+                  <span className="sm:hidden font-semibold group-hover:tracking-wide transition-all duration-300">{t("hero.btnPrimaryShort")}</span>
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-2 group-hover:scale-110 transition-all duration-300" aria-hidden="true" />
                 </span>
               </Button>
@@ -135,7 +137,7 @@ export const Hero = () => {
                 >
                   <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-gold" aria-hidden="true" />
                 </motion.div>
-                <span className="font-medium">Free design mockup + strategy session included</span>
+                <span className="font-medium">{t("hero.urgency")}</span>
               </motion.div>
             </motion.div>
           </motion.div>
@@ -167,7 +169,7 @@ export const Hero = () => {
                 className="bg-gradient-to-br from-[hsl(270,80%,65%)] via-[hsl(260,85%,60%)] to-[hsl(250,70%,55%)] text-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-lg border-2 border-background flex items-center gap-1.5 sm:gap-2"
               >
                 <Award className="w-3 h-3 sm:w-4 sm:h-4" aria-hidden="true" />
-                <span className="text-[10px] sm:text-xs font-bold whitespace-nowrap">Top Rated</span>
+                <span className="text-[10px] sm:text-xs font-bold whitespace-nowrap">{t("hero.badgeTopRated")}</span>
               </motion.div>
             </motion.div>
             
@@ -229,7 +231,7 @@ export const Hero = () => {
                     >
                       <Palette className="w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1 text-[hsl(270,80%,75%)] transition-colors" aria-hidden="true" />
                       <div className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-white">500+</div>
-                      <div className="text-[9px] sm:text-[10px] md:text-xs text-[hsl(270,80%,85%)] font-medium">Projects Delivered</div>
+                      <div className="text-[9px] sm:text-[10px] md:text-xs text-[hsl(270,80%,85%)] font-medium">{t("hero.stats.projects")}</div>
                     </motion.div>
                   </motion.div>
                   
@@ -246,7 +248,7 @@ export const Hero = () => {
                     >
                       <Layers className="w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1 text-[hsl(270,80%,75%)] transition-colors" aria-hidden="true" />
                       <div className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-white">3–7 days</div>
-                      <div className="text-[9px] sm:text-[10px] md:text-xs text-[hsl(270,80%,85%)] font-medium">Avg Turnaround</div>
+                      <div className="text-[9px] sm:text-[10px] md:text-xs text-[hsl(270,80%,85%)] font-medium">{t("hero.stats.turnaround")}</div>
                     </motion.div>
                   </motion.div>
                   
@@ -263,7 +265,7 @@ export const Hero = () => {
                     >
                       <Award className="w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1 text-[hsl(270,80%,75%)] transition-colors" aria-hidden="true" />
                       <div className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-white">98%</div>
-                      <div className="text-[9px] sm:text-[10px] md:text-xs text-[hsl(270,80%,85%)] font-medium">Client Satisfaction</div>
+                      <div className="text-[9px] sm:text-[10px] md:text-xs text-[hsl(270,80%,85%)] font-medium">{t("hero.stats.satisfaction")}</div>
                     </motion.div>
                   </motion.div>
                 </div>

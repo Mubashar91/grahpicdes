@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Check, Star } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 // Constants
 const MAX_VA_COUNT = 10;
@@ -70,6 +71,7 @@ const plans: PricingPlan[] = [
 
 export const Pricing = () => {
   const [vaCount, setVaCount] = useState(1);
+  const { t } = useTranslation();
   
   const calculateDiscount = (count: number) => {
     return count >= BULK_DISCOUNT_THRESHOLD ? BULK_DISCOUNT_RATE : 0;
@@ -107,13 +109,13 @@ export const Pricing = () => {
             className="inline-block px-3 py-1.5 sm:px-4 sm:py-2 bg-gradient-to-br from-[hsl(270,80%,65%)] via-[hsl(260,85%,60%)] to-[hsl(220,90%,60%)] text-white text-xs sm:text-sm font-bold rounded-full mb-3 sm:mb-4 shadow-md"
             whileHover={{ scale: 1.05 }}
           >
-            Transparent Pricing
+            {t("pricing.badge")}
           </motion.span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 text-[hsl(250,50%,20%)] dark:text-foreground leading-tight">
-            Simple, <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] bg-clip-text text-transparent">Usage-Based</span> Packages
+            {t("pricing.titlePrefix")} <span className="bg-gradient-to-r from-[hsl(270,80%,65%)] to-[hsl(220,90%,60%)] bg-clip-text text-transparent">{t("pricing.titleHighlight")}</span> {t("pricing.titleSuffix")}
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Choose a data entry package sized to your volume. Scale anytime. No hidden fees.
+            {t("pricing.subtitle")}
           </p>
         </motion.div>
 
@@ -156,7 +158,7 @@ export const Pricing = () => {
                   transition={{ duration: 0.8, delay: 0.3 }}
                 />
               
-                {plan.badge && (
+                { (t(`pricing.plans.${plan.name.toLowerCase()}.badge`) as string | undefined) && (
                   <motion.div 
                     className="absolute -top-4 right-6 px-4 py-1.5 rounded-full text-xs font-bold shadow-xl flex items-center gap-1.5 bg-[hsl(250,100%,98%)] dark:bg-[hsl(270,80%,65%)] text-[hsl(250,50%,20%)] dark:text-white"
                     initial={{ y: -10, opacity: 0 }}
@@ -170,18 +172,18 @@ export const Pricing = () => {
                     >
                       <Star className="w-3.5 h-3.5 fill-current" />
                     </motion.div>
-                    {plan.badge}
+                    {t(`pricing.plans.${plan.name.toLowerCase()}.badge`)}
                   </motion.div>
                 )}
               
                 {/* Header */}
                 <div className="mb-6 relative z-10">
                   <h3 className="text-2xl sm:text-3xl font-bold mb-2 group-hover:scale-105 transition-transform duration-300 text-[hsl(250,50%,20%)] dark:text-white">
-                    {plan.name}
+                    {t(`pricing.plans.${plan.name.toLowerCase()}.name`)}
                   </h3>
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-medium text-[hsl(270,80%,65%)] dark:text-[hsl(270,80%,75%)]">
-                      {plan.hours}
+                      {t(`pricing.plans.${plan.name.toLowerCase()}.hours`)}
                     </p>
                     <span className="px-2 py-0.5 text-xs rounded-full bg-[hsl(250,100%,98%)] dark:bg-[hsl(250,45%,20%)]/50 text-[hsl(250,50%,20%)] dark:text-white">
                       Data Entry
@@ -199,26 +201,26 @@ export const Pricing = () => {
                       transition={{ type: "spring", duration: 0.8, delay: 0.4 }}
                     >
                       ${plan.price}
-                    </motion.span>
-                    <span className="text-base ml-1 text-[hsl(270,80%,65%)] dark:text-[hsl(270,80%,75%)]">
-                      /mo
-                    </span>
-                  </div>
-                  {plan.setupFee > 0 ? (
-                    <p className="text-xs mt-2 text-[hsl(270,80%,65%)] dark:text-[hsl(270,80%,75%)]">
-                      + ${plan.setupFee} setup fee
-                    </p>
-                  ) : (
-                    <p className="text-xs mt-2 font-semibold flex items-center gap-1 text-[hsl(250,50%,20%)] dark:text-[hsl(270,80%,85%)]">
-                      <Check className="w-3.5 h-3.5 text-[hsl(250,50%,20%)] dark:text-[hsl(270,80%,85%)]" />
-                      No setup fee
-                    </p>
-                  )}
+                  </motion.span>
+                  <span className="text-base ml-1 text-[hsl(270,80%,65%)] dark:text-[hsl(270,80%,75%)]">
+                    {t("pricing.perMonth")}
+                  </span>
                 </div>
+                {plan.setupFee > 0 ? (
+                  <p className="text-xs mt-2 text-[hsl(270,80%,65%)] dark:text-[hsl(270,80%,75%)]">
+                      + ${plan.setupFee} {t("pricing.setupFeeSuffix")}
+                  </p>
+                ) : (
+                  <p className="text-xs mt-2 font-semibold flex items-center gap-1 text-[hsl(250,50%,20%)] dark:text-[hsl(270,80%,85%)]">
+                    <Check className="w-3.5 h-3.5 text-[hsl(250,50%,20%)] dark:text-[hsl(270,80%,85%)]" />
+                      {t("pricing.noSetupFee")}
+                  </p>
+                )}
+              </div>
 
                 {/* Features */}
                 <ul className="space-y-3 mb-6 relative z-10">
-                  {plan.features.map((feature, fIndex) => (
+                  {(t(`pricing.plans.${plan.name.toLowerCase()}.features`, { returnObjects: true }) as string[]).map((feature, fIndex) => (
                     <motion.li 
                       key={fIndex} 
                       className="flex items-start gap-2.5"
@@ -245,7 +247,7 @@ export const Pricing = () => {
                 >
                   {/* Button shine effect */}
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-700" aria-hidden="true" />
-                  <span className="relative">Get Free Sample</span>
+                  <span className="relative">{t("pricing.cta")}</span>
                 </Button>
               </div>
             </motion.div>
@@ -259,7 +261,7 @@ export const Pricing = () => {
     viewport={{ once: true }}
     transition={{ duration: 0.6, delay: 0.5 }}
   >
-    All plans are billed monthly with no long-term contracts. Upgrade or downgrade anytime. Typical turnaround 24–72h depending on volume.
+    {t("pricing.footerText")}
         </motion.p>
       </div>
     </motion.section>
